@@ -1,0 +1,20 @@
+// edge_control.proto
+syntax = "proto3";
+
+service EdgeControl {
+    rpc ReportStatus(CameraStatus) returns (Ack);
+    rpc GetCommands(Ack) returns (stream Command);
+}
+
+message CameraStatus {
+    string camera_id = 1;
+    bool   is_online = 2;
+    int32  bitrate   = 3;
+}
+
+message Command {
+    string camera_id = 1;
+    string action    = 2;
+}
+
+message Ack { bool ok = 1; }
